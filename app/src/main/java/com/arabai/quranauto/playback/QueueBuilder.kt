@@ -20,6 +20,8 @@ class QueueBuilder(
     private val audio: AudioRepository,
     private val offline: com.arabai.quranauto.data.OfflineStore? = null,
     private val text: com.arabai.quranauto.data.QuranText? = null,
+    /** PNG shown as the cover in the car and notification, in place of the art inside the MP3s. */
+    private val artwork: ByteArray? = null,
 ) {
 
     /**
@@ -96,6 +98,8 @@ class QueueBuilder(
                         .setSubtitle(oneLine ?: reciterName)
                         .setAlbumTitle("$reciterName · ${sel.subtitle(meta)}")
                         .setAlbumArtist(reciterName)
+                        // Overrides the cover embedded in the MP3 files (the source site's logo).
+                        .apply { artwork?.let { setArtworkData(it, MediaMetadata.PICTURE_TYPE_FRONT_COVER) } }
                         .setExtras(extras)
                         .setIsPlayable(true)
                         .setIsBrowsable(false)

@@ -64,7 +64,8 @@ class QuranPlaybackService : MediaLibraryService() {
         tree = BrowseTree(Graph.meta, Graph.prefs, Graph.text,
             isDownloaded = { Graph.offline.isDownloaded(it) },
             offlineCount = { Graph.offline.downloadedCount(it) })
-        queue = QueueBuilder(Graph.meta, Graph.audio, Graph.offline, Graph.text)
+        queue = QueueBuilder(Graph.meta, Graph.audio, Graph.offline, Graph.text,
+            artwork = runCatching { assets.open("artwork.png").use { it.readBytes() } }.getOrNull())
 
         // Long surahs are big (Al-Baqara ≈ 116 MB). Cache what's been streamed so replaying a
         // range doesn't re-download, and seek by bytes in these CBR files instead of scanning.
