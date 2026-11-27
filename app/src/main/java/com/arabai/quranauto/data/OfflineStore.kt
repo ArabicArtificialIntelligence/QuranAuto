@@ -19,7 +19,7 @@ import java.net.URL
 /**
  * Whole-surah MP3s kept permanently on the phone for offline playback.
  *
- * Files live in the app's own storage (Android/data/com.arabai.quranauto/files/offline/<reciter>/NNN.mp3),
+ * Files live in the app's own storage (Android/data/online.apptrek.quranauto/files/offline/<reciter>/NNN.mp3),
  * which Android does not clear like a cache. A surah is "downloaded" once NNN.mp3 exists; while downloading
  * it is NNN.mp3.part, so an interrupted download resumes where it stopped (HTTP Range).
  *

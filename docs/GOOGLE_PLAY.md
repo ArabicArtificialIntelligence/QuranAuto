@@ -10,7 +10,7 @@ Play Console screens and policies change over time. If a menu name below doesn't
 
 | Item | Value in this project | Notes |
 |---|---|---|
-| Package name | `com.arabai.quranauto` | Permanent once uploaded. Change `applicationId` in `app/build.gradle.kts` **before** the first upload if you want something else, e.g. `online.apptrek.quranauto`. |
+| Package name | `online.apptrek.quranauto` | Permanent once uploaded (`applicationId` in `app/build.gradle.kts`). The Kotlin source packages stay `com.arabai.quranauto`, which Play doesn't see. |
 | App name | قرآن أوتو (Quran Auto) | You can change it later. Store title max 30 characters. |
 | Target API | 36 | Already set. Google Play requires new apps and updates to target a recent API level. |
 | Version | `versionCode = 1`, `versionName = "1.0.0"` | Increase `versionCode` by 1 for **every** upload. |

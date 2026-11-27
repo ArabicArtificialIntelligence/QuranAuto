@@ -11,7 +11,8 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.arabai.quranauto"
+        // Package name on Google Play (permanent). Source code stays in com.arabai.quranauto.
+        applicationId = "online.apptrek.quranauto"
         minSdk = 26
         targetSdk = 36
         // Increase versionCode by 1 for every upload to Google Play.

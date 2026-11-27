@@ -69,7 +69,7 @@ emulator -avd Car_API_34
 ```
 
 ```powershell
-adb shell am start -a android.car.intent.action.MEDIA_TEMPLATE --es android.car.intent.extra.MEDIA_COMPONENT com.arabai.quranauto/com.arabai.quranauto.playback.QuranPlaybackService
+adb shell am start -a android.car.intent.action.MEDIA_TEMPLATE --es android.car.intent.extra.MEDIA_COMPONENT online.apptrek.quranauto/com.arabai.quranauto.playback.QuranPlaybackService
 ```
 
 **تثبيت نسخة تجريبية للاستخدام في السيارة:** في تطبيق Android Auto على الهاتف فعّل وضع المطوّر (اضغط على رقم الإصدار 10 مرات)، ثم من قائمة ⋮ › إعدادات المطوّر فعّل **Unknown sources**.
