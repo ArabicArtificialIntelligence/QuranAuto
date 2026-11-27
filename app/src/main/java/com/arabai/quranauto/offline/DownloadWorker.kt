@@ -82,7 +82,7 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
     private fun notification(text: String, progress: Int, max: Int, ongoing: Boolean = true) =
         NotificationCompat.Builder(applicationContext, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle("قرآن أوتو · التلاوة دون إنترنت")
+            .setContentTitle("Quran Auto · التلاوة دون إنترنت")
             .setContentText(text)
             .setOnlyAlertOnce(true)
             .setOngoing(ongoing)

@@ -205,7 +205,7 @@ private fun Screen(
     ) {
         item {
             Spacer(Modifier.height(8.dp))
-            Text("قرآن أوتو", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+            Text("Quran Auto", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
             Text(
                 "اختر الآيات أو صفحة من المصحف هنا أو في Android Auto، ولا يُتلى إلا ما اخترته من تسجيل السورة.",
                 style = MaterialTheme.typography.bodyMedium,

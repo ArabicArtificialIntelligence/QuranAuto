@@ -11,7 +11,7 @@ Play Console screens and policies change over time. If a menu name below doesn't
 | Item | Value in this project | Notes |
 |---|---|---|
 | Package name | `online.apptrek.quranauto` | Permanent once uploaded (`applicationId` in `app/build.gradle.kts`). The Kotlin source packages stay `com.arabai.quranauto`, which Play doesn't see. |
-| App name | قرآن أوتو (Quran Auto) | You can change it later. Store title max 30 characters. |
+| App name | Quran Auto | You can change it later. Store title max 30 characters. |
 | Target API | 36 | Already set. Google Play requires new apps and updates to target a recent API level. |
 | Version | `versionCode = 1`, `versionName = "1.0.0"` | Increase `versionCode` by 1 for **every** upload. |
 
@@ -66,7 +66,7 @@ Play needs a public **privacy policy URL**. A ready page, in Arabic and English,
 ## 4. Create the app in Play Console
 
 Play Console → **Create app**:
-- App name: `قرآن أوتو - Quran Auto`
+- App name: `Quran Auto`
 - Default language: Arabic (ar) – add English as a second listing language if you like
 - App or game: **App**. Free or paid: **Free**. Note that a free app can never be changed to paid.
 - Accept the declarations.
@@ -111,7 +111,7 @@ Record a short screen video (e.g. with the phone's screen recorder), upload it t
 
 | Field | Suggested |
 |---|---|
-| App name (≤30) | قرآن أوتو - Quran Auto |
+| App name (≤30) | Quran Auto |
 | Short description (≤80) | استمع لآيات أو صفحات أو أجزاء محددة من القرآن في سيارتك عبر Android Auto |
 | Full description (≤4000) | Explain: choose verses from–to, page or page range, juz; Android Auto by touch; 10 reciters; repeat each verse ×2–×5; repeat the selection with a beep; offline downloads; resume. Credit: «التلاوات وتوقيت الآيات: mp3quran.net · بيانات المصحف: Tanzil.net» |
 | App icon | 512×512 PNG, 32-bit, ≤1 MB |

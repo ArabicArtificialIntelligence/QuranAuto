@@ -68,7 +68,7 @@ class BrowseTree(
                 (b..minOf(b + BLOCK - 1, last)).map { startFolder(a, it) }
             } else null
             FROM_VERSE -> if (a != null && b != null && meta.isValid(Ayah(a, b))) endChoices(a, b) else null
-            // "To verses 61–80" block inside the same surah: tb:surah:from:blockStart
+            // "To verses 61-80" block inside the same surah: tb:surah:from:blockStart
             TO_BLOCK -> {
                 val c = parts.getOrNull(3)?.toIntOrNull()
                 if (a != null && b != null && c != null && meta.isValid(Ayah(a, b)) && meta.isValid(Ayah(a, c))) {
@@ -95,7 +95,7 @@ class BrowseTree(
             // ---------- Pages: from → to ----------
             PAGES -> (1..meta.juzCount).map { j ->
                 val p = pagesStartingInJuz(j)
-                folder("$PAGE_GROUP:$j", "الصفحات ${p.first}–${p.last}", "الجزء $j")
+                folder("$PAGE_GROUP:$j", "الصفحات ⁦${p.first}-${p.last}⁩", "الجزء $j")
             }
             PAGE_GROUP -> a?.takeIf { it in 1..meta.juzCount }?.let { j ->
                 pagesStartingInJuz(j).map { p ->
@@ -106,13 +106,13 @@ class BrowseTree(
                 buildList {
                     val near = minOf(p + MAX_PAGES - 1, meta.pageCount)
                     for (q in p..near) add(toPage(p, q))
-                    // Farther pages, grouped by juz: "To a page in Juz 7 · pp. 121–141"
+                    // Farther pages, grouped by juz: "To a page in Juz 7 · pp. 121-141"
                     if (near < meta.pageCount) {
                         for (j in 1..meta.juzCount) {
                             val pr = pagesStartingInJuz(j)
                             val from = maxOf(pr.first, near + 1)
                             if (from > pr.last) continue
-                            add(folder("$TO_PAGE_GROUP:$p:$j", "إلى صفحة في الجزء $j", "الصفحات $from–${pr.last}"))
+                            add(folder("$TO_PAGE_GROUP:$p:$j", "إلى صفحة في الجزء $j", "الصفحات ⁦$from-${pr.last}⁩"))
                         }
                     }
                 }
@@ -180,7 +180,7 @@ class BrowseTree(
 
     private fun ayat(n: Int) = Selection.ayatCount(n)
 
-    /** Arabic count phrase: 1 → one, 2 → two, 3–10 → "n plural", 11+ → "n singular". */
+    /** Arabic count phrase: 1 → one, 2 → two, 3-10 → "n plural", 11+ → "n singular". */
     private fun count(n: Int, one: String, two: String, plural: String, many: String) = when {
         n == 1 -> one
         n == 2 -> two
@@ -197,8 +197,8 @@ class BrowseTree(
         } else {
             for (v in 1..count step BLOCK) {
                 val end = minOf(v + BLOCK - 1, count)
-                add(folder("$START_BLOCK:$n:$v", "من الآيات $v–$end",
-                    "ص ${meta.pageOf(Ayah(n, v))}–${meta.pageOf(Ayah(n, end))}"))
+                add(folder("$START_BLOCK:$n:$v", "من الآيات ⁦$v-$end⁩",
+                    "ص ⁦${meta.pageOf(Ayah(n, v))}-${meta.pageOf(Ayah(n, end))}⁩"))
             }
         }
     }
@@ -231,8 +231,8 @@ class BrowseTree(
         for (ayah in from + 1..near) add(toVerse(start, Ayah(surah, ayah)))
         for (blockStart in near + 1..last step BLOCK) {
             val blockEnd = minOf(blockStart + BLOCK - 1, last)
-            add(folder("$TO_BLOCK:$surah:$from:$blockStart", "إلى الآيات $blockStart–$blockEnd",
-                "ص ${meta.pageOf(Ayah(surah, blockStart))}–${meta.pageOf(Ayah(surah, blockEnd))}"))
+            add(folder("$TO_BLOCK:$surah:$from:$blockStart", "إلى الآيات ⁦$blockStart-$blockEnd⁩",
+                "ص ⁦${meta.pageOf(Ayah(surah, blockStart))}-${meta.pageOf(Ayah(surah, blockEnd))}⁩"))
         }
         if (last > from) add(to(last, "إلى آخر السورة · الآية $last"))
         if (surah < 114) add(folder("$TO_LATER:$surah:$from", "المتابعة إلى سورة تالية…", "مقطع يمتد عبر أكثر من سورة"))
@@ -258,7 +258,7 @@ class BrowseTree(
         } else {
             for (v in 1..count step BLOCK) {
                 val e = minOf(v + BLOCK - 1, count)
-                add(folder("$TO_SURAH:${start.surah}:${start.ayah}:$s2:$v", "إلى الآيات $v–$e", "ص ${meta.pageOf(Ayah(s2, v))}–${meta.pageOf(Ayah(s2, e))}"))
+                add(folder("$TO_SURAH:${start.surah}:${start.ayah}:$s2:$v", "إلى الآيات ⁦$v-$e⁩", "ص ⁦${meta.pageOf(Ayah(s2, v))}-${meta.pageOf(Ayah(s2, e))}⁩"))
             }
         }
     }
@@ -317,14 +317,14 @@ class BrowseTree(
         const val RECENT = "recent"
         const val VERSES = "verses"
         const val SURAH = "s"          // s:2
-        const val START_BLOCK = "sb"   // sb:2:241  (start verses 241–260)
+        const val START_BLOCK = "sb"   // sb:2:241  (start verses 241-260)
         const val FROM_VERSE = "fv"    // fv:2:255  (choose the end verse)
         const val PAGES = "pages"
         const val PAGE_GROUP = "pg"    // pg:3  (pages that start in juz 3)
         const val FROM_PAGE = "fp"     // fp:50 (choose the end page)
         const val JUZ = "juz"
         const val FROM_JUZ = "fj"      // fj:3   (choose the end juz)
-        const val TO_BLOCK = "tb"      // tb:2:255:281 (end verses 281–286 in the same surah)
+        const val TO_BLOCK = "tb"      // tb:2:255:281 (end verses 281-286 in the same surah)
         const val TO_LATER = "tl"      // tl:2:255 (pick a later surah)
         const val TO_SURAH = "ts"      // ts:2:255:3[:21] (end verse inside surah 3)
         const val TO_PAGE_GROUP = "tg" // tg:50:7 (end page inside juz 7)

@@ -25,13 +25,13 @@ sealed class Selection {
     data class Pages(val from: Int, val to: Int = from) : Selection() {
         override val spec get() = if (from == to) "page:$from" else "page:$from-$to"
         override fun range(meta: QuranMeta) = AyahRange(meta.pageRange(from).start, meta.pageRange(to).end)
-        override fun title(meta: QuranMeta) = if (from == to) "صفحة $from" else "الصفحات $from–$to"
+        override fun title(meta: QuranMeta) = if (from == to) "صفحة $from" else "الصفحات ⁦$from-$to⁩"
     }
 
     data class Juz(val juz: Int, val to: Int = juz) : Selection() {
         override val spec get() = if (to == juz) "juz:$juz" else "juz:$juz-$to"
         override fun range(meta: QuranMeta) = AyahRange(meta.juzRange(juz).start, meta.juzRange(to).end)
-        override fun title(meta: QuranMeta) = if (to == juz) "الجزء $juz" else "الأجزاء $juz–$to"
+        override fun title(meta: QuranMeta) = if (to == juz) "الجزء $juz" else "الأجزاء ⁦$juz-$to⁩"
     }
 
     data class Hizb(val hizb: Int) : Selection() {
@@ -40,12 +40,12 @@ sealed class Selection {
         override fun title(meta: QuranMeta) = "الحزب $hizb"
     }
 
-    /** "Al-Baqara 255–260 · page 42" style secondary line. */
+    /** "Al-Baqara 255-260 · page 42" style secondary line. */
     fun subtitle(meta: QuranMeta): String {
         val r = range(meta)
         val p1 = meta.pageOf(r.start)
         val p2 = meta.pageOf(r.end)
-        val pages = if (p1 == p2) "ص $p1" else "ص $p1–$p2"
+        val pages = if (p1 == p2) "ص $p1" else "ص ⁦$p1-$p2⁩"
         val verses = meta.verseCount(r)
         return when (this) {
             is Verses -> "$pages · ${ayatCount(verses)}"

@@ -113,13 +113,13 @@ class QuranMeta(json: String) {
 
     fun verseCount(r: AyahRange): Int = splitBySurah(r).sumOf { it.third - it.second + 1 }
 
-    /** Arabic label, e.g. "البقرة 255–260" or "الفاتحة 1 – البقرة 5" (whole surah: "سورة الكهف"). */
+    /** Arabic label, e.g. "البقرة 255-260" or "الفاتحة 1 – البقرة 5" (whole surah: "سورة الكهف"). */
     fun describe(r: AyahRange): String {
         val a = surah(r.start.surah)
         if (r.start.surah == r.end.surah) {
             return if (r.start.ayah == 1 && r.end.ayah == a.ayahCount) "سورة ${a.arabicName}"
             else if (r.start.ayah == r.end.ayah) "${a.arabicName} ${r.start.ayah}"
-            else "${a.arabicName} ${r.start.ayah}–${r.end.ayah}"
+            else "${a.arabicName} ⁦${r.start.ayah}-${r.end.ayah}⁩"
         }
         val b = surah(r.end.surah)
         return "${a.arabicName} ${r.start.ayah} – ${b.arabicName} ${r.end.ayah}"
