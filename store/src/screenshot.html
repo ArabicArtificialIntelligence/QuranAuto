@@ -22,24 +22,10 @@
   }
   .phone img { width: 100%; display: block; }
 
-  /* slide 5: car screen illustration */
-  .car {
-    position: absolute; left: 60px; right: 60px; top: 520px; height: 700px;
-    background: #111; border-radius: 40px; border: 14px solid #262626;
-    box-shadow: 0 40px 90px rgba(0,0,0,.55); overflow: hidden;
-  }
-  .tabs { display: flex; justify-content: space-around; padding: 34px 30px 20px; font-size: 38px; color: #9a9a9a; }
-  .tabs b { color: #fff; border-bottom: 6px solid #E3BC63; padding-bottom: 8px; }
-  .row { display: flex; align-items: center; gap: 30px; padding: 22px 44px; }
-  .sq { width: 92px; height: 92px; border-radius: 16px; flex: none; }
-  .t { font-size: 44px; font-weight: 700; }
-  .s { font-size: 32px; color: #aaa; margin-top: 4px; font-family: Amiri, serif; }
-  .now { position: absolute; bottom: 0; left: 0; right: 0; height: 190px; background: #1d1d1d; display: flex; align-items: center; padding: 0 44px; gap: 28px; }
-  .now .t { font-size: 42px; }
-  .now .q { font-family: Amiri, serif; font-size: 34px; color: #d8d8d8; }
-  .ctrl { margin-right: auto; display: flex; gap: 40px; font-size: 54px; direction: ltr; }
-  .badges { position: absolute; top: 1320px; flex-wrap: wrap; padding: 0 60px; left: 0; right: 0; display: flex; justify-content: center; gap: 18px; }
-  .chip { background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.22); border-radius: 999px; padding: 12px 30px; font-size: 36px; }
+  /* slides 5-6: real Android Auto photos (perspective-corrected), two per slide */
+  .cars { position: absolute; left: 0; right: 0; top: 400px; display: flex; flex-direction: column; align-items: center; gap: 36px; }
+  .cars img { width: 880px; height: 672px; object-fit: cover; display: block; border-radius: 34px;
+    border: 12px solid #1b1b1b; box-shadow: 0 34px 80px rgba(0,0,0,.55); }
 </style>
 </head>
 <body>
@@ -63,26 +49,16 @@
     2: { h: '10 قرّاء', p: 'غيّر القارئ ويستمر التشغيل من الآية نفسها', img: 'shots/s2_reciters.png' },
     3: { h: 'استمع دون إنترنت', p: 'نزّل القرآن كاملًا أو جزءًا أو سورة', img: 'shots/s3_downloads.png' },
     4: { h: 'اكتب ما تريد سماعه', p: 'سورة وآيات، أو صفحة، أو جزء، أو احفظه للسيارة', img: 'shots/s4_search.png' },
-    5: { h: 'مصمَّم لـ Android Auto', p: 'اختر الآيات والصفحات والأجزاء باللمس فقط', car: true },
+    5: { h: 'مصمَّم لـ Android Auto', p: 'اختر السورة والآيات وشغّلها باللمس فقط', cars: ['shots/car_verses.jpg', 'shots/car_player.jpg'] },
+    6: { h: 'كل شيء بلمسة', p: 'غيّر القارئ، وعُد إلى آخر تشغيل، واختر الجزء', cars: ['shots/car_saved.jpg', 'shots/car_juz.jpg'] },
   };
   const n = new URLSearchParams(location.search).get('n') || '1';
   const s = slides[n];
   document.getElementById('h').textContent = s.h;
   document.getElementById('sub').textContent = s.p;
   const stage = document.getElementById('stage');
-  if (s.car) {
-    stage.innerHTML = `
-      <div class="car">
-        <div class="tabs"><b>الآيات</b><span>الصفحات</span><span>الأجزاء</span><span>المحفوظة</span></div>
-        <div class="row"><div class="sq" style="background:#7cb46b"></div><div><div class="t">من الآية 1 · ص 293</div><div class="s">الْحَمْدُ لِلَّهِ الَّذِي أَنْزَلَ</div></div></div>
-        <div class="row"><div class="sq" style="background:#e3bc63"></div><div><div class="t">إلى الآية 10 · 10 آيات</div><div class="s">إِذْ أَوَى الْفِتْيَةُ إِلَى</div></div></div>
-        <div class="now">
-          <div class="sq" style="width:110px;height:110px;background:#2f8a57"></div>
-          <div><div class="t">الكهف <span dir="ltr">1-10</span></div><div class="q">من: الْحَمْدُ لِلَّهِ ← إلى: إِذْ أَوَى</div></div>
-          <div class="ctrl"><span>⏮</span><span>❚❚</span><span>⏭</span></div>
-        </div>
-      </div>
-      <div class="badges"><span class="chip">تكرار كل آية</span><span class="chip">صفير عند نهاية المقطع</span><span class="chip">التنقل بالآية والصفحة والسورة والجزء</span><span class="chip">10 قرّاء</span><span class="chip">يعمل دون إنترنت</span></div>`;
+  if (s.cars) {
+    stage.innerHTML = `<div class="cars">${s.cars.map(c => `<img src="${c}" alt="">`).join('')}</div>`;
   } else {
     stage.innerHTML = `<div class="phone"><img src="${s.img}" alt=""></div>`;
   }
