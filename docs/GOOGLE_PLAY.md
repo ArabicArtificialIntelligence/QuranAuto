@@ -130,6 +130,8 @@ Ready-made graphics (icon, feature graphic and 5 screenshots) are in [`store/`](
 
 **Test and release → Advanced settings → Form factors → Add form factor → Android Auto.** Wording may differ slightly.
 
+If **Android Auto** isn't in the *Add form factor* menu yet (you only see Android TV, Wear OS, Android Automotive OS…), upload the signed `.aab` to a testing track first (step 8). Google's requirement for Android Auto is "release an Android Auto app bundle to a testing track", and Play reads the car declaration from the bundle. Then check the menu again.
+
 > ⚠️ The list also has **Android Automotive OS**. Don't pick it. That one is for cars with Google built in and asks for its own build, release track and portrait/landscape car screenshots. If you added it by mistake (the Store listing then shows an "Android Automotive OS screenshots" section), remove it from the same Form factors page. Quran Auto only needs **Android Auto**.
 - Accept the Android for Cars terms.
 - The app already declares `com.google.android.gms.car.application` (`automotive_app_desc.xml`) and a `MediaLibraryService`, which is what Android Auto media apps need.
