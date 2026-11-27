@@ -117,7 +117,7 @@ Record a short screen video (e.g. with the phone's screen recorder), upload it t
 | App icon | 512×512 PNG, 32-bit, ≤1 MB |
 | Feature graphic | 1024×500 PNG/JPG |
 | Phone screenshots | 2–8, e.g. the player, reciter list and downloads screen |
-| Android Auto screenshots | Recommended: take them from the Desktop Head Unit or the car emulator |
+| Car screenshots | None. Android Auto has no screenshot field; put car photos among the phone screenshots (`store/screenshot-5.png`, `-6.png`) |
 
 
 Ready-made graphics (icon, feature graphic and 5 screenshots) are in [`store/`](../store/README.md).
@@ -129,6 +129,8 @@ Ready-made graphics (icon, feature graphic and 5 screenshots) are in [`store/`](
 ## 7. Enable Android Auto
 
 **Test and release → Advanced settings → Form factors → Add form factor → Android Auto.** Wording may differ slightly.
+
+> ⚠️ The list also has **Android Automotive OS**. Don't pick it. That one is for cars with Google built in and asks for its own build, release track and portrait/landscape car screenshots. If you added it by mistake (the Store listing then shows an "Android Automotive OS screenshots" section), remove it from the same Form factors page. Quran Auto only needs **Android Auto**.
 - Accept the Android for Cars terms.
 - The app already declares `com.google.android.gms.car.application` (`automotive_app_desc.xml`) and a `MediaLibraryService`, which is what Android Auto media apps need.
 - Google reviews car apps against the **Car App Quality guidelines**. For example, it checks that nothing requires typing while driving and that text isn't too long. This review can take longer than a normal one.
