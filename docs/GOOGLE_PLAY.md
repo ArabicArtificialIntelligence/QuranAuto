@@ -118,10 +118,13 @@ Record a short screen video (e.g. with the phone's screen recorder), upload it t
 | Feature graphic | 1024×500 PNG/JPG |
 | Phone screenshots | 2–8, e.g. the player, reciter list and downloads screen |
 | Android Auto screenshots | Recommended: take them from the Desktop Head Unit or the car emulator |
-| Category | Books & Reference, or Education |
-| Contact email / website | your support email / https://apptrek.online/quranauto/ |
+
 
 Ready-made graphics (icon, feature graphic and 5 screenshots) are in [`store/`](../store/README.md).
+
+**Category and contact details** are on a separate page: **Grow users → Store presence → Store settings**.
+- App or game: **App**. Category: **Books & Reference** (or Education).
+- Contact: your support email, and the website (e.g. https://apptrek.online/quranauto/) once it exists.
 
 ## 7. Enable Android Auto
 
