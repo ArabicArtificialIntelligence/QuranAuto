@@ -21,7 +21,7 @@ android {
     }
 
     // Release signing: create keystore.properties (not committed) next to settings.gradle.kts:
-    //   storeFile=../keys/quranauto-upload.jks
+    //   storeFile=keys/quranauto-upload.jks   (relative to the project root; tools/make-release.ps1 writes this file)
     //   storePassword=…
     //   keyAlias=upload
     //   keyPassword=…
