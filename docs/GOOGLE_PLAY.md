@@ -121,7 +121,7 @@ Record a short screen video (e.g. with the phone's screen recorder), upload it t
 | Category | Books & Reference, or Education |
 | Contact email / website | your support email / https://apptrek.online/quranauto/ |
 
-The current launcher icon is a simple placeholder. Consider a proper icon designed at 512×512 before release.
+Ready-made graphics (icon, feature graphic and 5 screenshots) are in [`store/`](../store/README.md).
 
 ## 7. Enable Android Auto
 

@@ -73,6 +73,9 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
     override suspend fun getForegroundInfo(): ForegroundInfo = foregroundInfo("جارٍ تنزيل تلاوة القرآن…", 0, 0)
 
     private fun foregroundInfo(text: String, progress: Int, max: Int): ForegroundInfo {
+        // On Android 11 and older, WorkManager asks for this before doWork() runs (expedited work),
+        // so the channel must exist here or startForeground crashes with "Bad notification".
+        createChannel()
         val n = notification(text, progress, max)
         return if (Build.VERSION.SDK_INT >= 29) {
             ForegroundInfo(NOTIFICATION_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
