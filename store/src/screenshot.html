@@ -5,7 +5,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=Amiri:wght@400;700&display=block" rel="stylesheet">
 <style>
   /* Store screenshot 1080x1920: caption on top, app screen in a phone frame.
-     Open as screenshot.html?n=1 … 5 */
+     Open as screenshot.html?n=1 … 7 */
   html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; }
   body {
     font-family: Tajawal, sans-serif; color: #fff; position: relative;
@@ -22,7 +22,7 @@
   }
   .phone img { width: 100%; display: block; }
 
-  /* slides 5-6: real Android Auto photos (perspective-corrected), two per slide */
+  /* slides 5-7: real Android Auto photos (perspective-corrected), two per slide */
   .cars { position: absolute; left: 0; right: 0; top: 400px; display: flex; flex-direction: column; align-items: center; gap: 36px; }
   .cars img { width: 880px; height: 672px; object-fit: cover; display: block; border-radius: 34px;
     border: 12px solid #1b1b1b; box-shadow: 0 34px 80px rgba(0,0,0,.55); }
@@ -51,6 +51,7 @@
     4: { h: 'اكتب ما تريد سماعه', p: 'سورة وآيات، أو صفحة، أو جزء، أو احفظه للسيارة', img: 'shots/s4_search.png' },
     5: { h: 'مصمَّم لـ Android Auto', p: 'اختر السورة والآيات وشغّلها باللمس فقط', cars: ['shots/car_verses.jpg', 'shots/car_player.jpg'] },
     6: { h: 'كل شيء بلمسة', p: 'غيّر القارئ، وعُد إلى آخر تشغيل، واختر الجزء', cars: ['shots/car_saved.jpg', 'shots/car_juz.jpg'] },
+    7: { h: 'السابق والتالي بلمسة', p: 'تصفّح الصفحات، وانتقل للتالي من المشغّل', cars: ['shots/car_pages.jpg', 'shots/car_player_more.jpg'] },
   };
   const n = new URLSearchParams(location.search).get('n') || '1';
   const s = slides[n];

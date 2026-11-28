@@ -117,10 +117,10 @@ Record a short screen video (e.g. with the phone's screen recorder), upload it t
 | App icon | 512×512 PNG, 32-bit, ≤1 MB |
 | Feature graphic | 1024×500 PNG/JPG |
 | Phone screenshots | 2–8, e.g. the player, reciter list and downloads screen |
-| Car screenshots | None. Android Auto has no screenshot field; put car photos among the phone screenshots (`store/screenshot-5.png`, `-6.png`) |
+| Car screenshots | None. Android Auto has no screenshot field; put car photos among the phone screenshots (`store/screenshot-5.png` to `-7.png`) |
 
 
-Ready-made graphics (icon, feature graphic and 5 screenshots) are in [`store/`](../store/README.md).
+Ready-made graphics (icon, feature graphic and 7 screenshots) are in [`store/`](../store/README.md).
 
 **Category and contact details** are on a separate page: **Grow users → Store presence → Store settings**.
 - App or game: **App**. Category: **Books & Reference** (or Education).
