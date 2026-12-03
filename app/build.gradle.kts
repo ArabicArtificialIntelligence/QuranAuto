@@ -16,8 +16,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // Increase versionCode by 1 for every upload to Google Play.
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
     }
 
     // Release signing: create keystore.properties (not committed) next to settings.gradle.kts:

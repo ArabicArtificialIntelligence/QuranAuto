@@ -52,7 +52,10 @@ import java.io.File
 @OptIn(UnstableApi::class)
 class QuranPlaybackService : MediaLibraryService() {
 
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    // A failure in background work (no internet, bad timing data…) is logged instead of killing
+    // the app. Without this, one error while restoring the last selection crashed every launch.
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main +
+        kotlinx.coroutines.CoroutineExceptionHandler { _, e -> Log.e(TAG, "Background task failed", e) })
     private lateinit var player: ExoPlayer
     private lateinit var tree: BrowseTree
     private lateinit var queue: QueueBuilder
@@ -432,6 +435,7 @@ class QuranPlaybackService : MediaLibraryService() {
         val sel = Graph.prefs.lastSpec?.let { Selection.fromSpec(it, Graph.meta) } ?: return null
         val items = runCatching { queue.build(sel, Graph.prefs.reciterId, Graph.prefs.reciterName, 1) }
             .getOrElse { Log.e(TAG, "restore failed", it); return null }
+        if (items.isEmpty()) return null
         val idx = Graph.prefs.sp.getInt("last_index", 0).coerceIn(0, items.size - 1)
         val pos = Graph.prefs.sp.getLong("last_pos", 0L).coerceAtLeast(0L)
         Log.i(TAG, "Restored ${sel.spec} at part $idx, ${pos}ms")

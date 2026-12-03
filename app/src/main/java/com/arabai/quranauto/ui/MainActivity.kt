@@ -106,7 +106,8 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
-        controller?.release()
+        // Throws "Service not registered" if the playback service already died; nothing to release then.
+        runCatching { controller?.release() }
         controller = null
         super.onStop()
     }

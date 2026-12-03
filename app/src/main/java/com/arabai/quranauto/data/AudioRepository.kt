@@ -25,9 +25,25 @@ class ChapterAudio(
     private val from: LongArray,
     private val to: LongArray,
 ) {
-    fun startMs(ayah: Int): Long = from[ayah - 1]
-    fun endMs(ayah: Int): Long = to[ayah - 1]
+    // Clamped so timing data with a missing verse can't throw out of bounds.
+    fun startMs(ayah: Int): Long = from.getOrElse(ayah - 1) { if (it < 0) 0L else to.lastOrNull() ?: 0L }
+    fun endMs(ayah: Int): Long = to.getOrElse(ayah - 1) { if (it < 0) 0L else to.lastOrNull() ?: 0L }
     val ayahCount get() = from.size
+
+    /**
+     * Fills verses the timing data lacks (e.g. Ali al-Hudhaifi's Al Imran stops at 199 of 200):
+     * a missing verse starts where the one before it ended and ends where the next one starts.
+     */
+    fun padded(count: Int): ChapterAudio {
+        val n = maxOf(count, from.size)
+        val missing = BooleanArray(n) { it >= from.size || (it > 0 && from[it] == 0L && to[it] == 0L) }
+        if (missing.none { it }) return this
+        val f = LongArray(n) { if (it < from.size) from[it] else 0L }
+        val t = LongArray(n) { if (it < to.size) to[it] else 0L }
+        for (i in 0 until n) if (missing[i]) f[i] = if (i == 0) 0L else t[i - 1]
+        for (i in n - 1 downTo 0) if (missing[i]) t[i] = if (i == n - 1) f[i] else maxOf(f[i], f[i + 1])
+        return ChapterAudio(surah, url, f, t)
+    }
 
     fun toJson(): JSONObject = JSONObject()
         .put("surah", surah).put("url", url)
@@ -51,7 +67,11 @@ class ChapterAudio(
  *   audio:   {folderUrl}{nnn}.mp3
  * Each surah's timings are fetched once and cached on disk.
  */
-class AudioRepository(context: Context) {
+class AudioRepository(
+    context: Context,
+    /** Real verse count of a surah; timings are padded to it (some reciters' data misses verses). */
+    private val ayahCount: (surah: Int) -> Int = { 0 },
+) {
     private val cacheDir = File(context.filesDir, "timings").apply { mkdirs() }
     private val memory = HashMap<String, ChapterAudio>()
     private val mutex = Mutex()
@@ -70,8 +90,9 @@ class AudioRepository(context: Context) {
                 parseTimings(surah, url, JSONArray(json)).also { file.writeText(it.toJson().toString()) }
             }
         }
-        memory[key] = audio
-        audio
+        val complete = audio.padded(ayahCount(surah))
+        memory[key] = complete
+        complete
     }
 
     private fun parseTimings(surah: Int, url: String, arr: JSONArray): ChapterAudio {

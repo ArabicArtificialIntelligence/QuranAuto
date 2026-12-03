@@ -29,7 +29,7 @@ object Graph {
         val ctx = app.applicationContext
         meta = QuranMeta(ctx.assets.open("quran_meta.json").bufferedReader().use { it.readText() })
         parser = SelectionParser(meta)
-        audio = AudioRepository(ctx)
+        audio = AudioRepository(ctx) { s -> meta.surah(s).ayahCount }
         prefs = Prefs(ctx)
         text = com.arabai.quranauto.data.QuranText(
             ctx.assets.open("quran_text.txt").bufferedReader().use { it.readText() }, meta,
